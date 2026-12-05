@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Personal finance tracker: income, expenses, savings, budgets and reports.">
+  <meta name="theme-color" content="#0f2a5c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Analytics · My Money Manager</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme-init.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script type="module" src="js/analytics.js"></script>
+</head>
+<body data-page="analytics">
+  <div id="boot" class="boot-loader" role="status" aria-label="Loading"><span class="spinner"></span></div>
+  <noscript><p style="padding:2rem;text-align:center">This app needs JavaScript enabled.</p></noscript>
+  <main id="page" class="page" hidden>
+    <div class="page-header">
+      <div><h2>Financial analytics</h2><p id="a-subtitle">Trends and breakdowns from your transactions.</p></div>
+      <div class="page-header-actions">
+        <div class="month-picker">
+          <button type="button" class="icon-btn" id="a-prev" aria-label="Previous month"><i data-lucide="chevron-left"></i></button>
+          <select class="select" id="a-month" aria-label="Month"></select>
+          <select class="select" id="a-year" aria-label="Year"></select>
+          <button type="button" class="icon-btn" id="a-next" aria-label="Next month"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+    <div id="a-content">
+    <section class="grid grid-4 mb" id="insights" aria-label="Key insights"></section>
+    <section class="grid grid-2 mb">
+      <div class="card"><div class="card-header"><div><h3><i data-lucide="arrow-down-left"></i>Monthly income</h3><p class="year-label"></p></div></div><div class="chart-box"><canvas id="c-income" aria-label="Monthly income chart"></canvas></div></div>
+      <div class="card"><div class="card-header"><div><h3><i data-lucide="arrow-up-right"></i>Monthly expenses</h3><p class="year-label"></p></div></div><div class="chart-box"><canvas id="c-expense" aria-label="Monthly expenses chart"></canvas></div></div>
+    </section>
+    <section class="grid grid-2 mb">
+      <div class="card"><div class="card-header"><div><h3><i data-lucide="piggy-bank"></i>Savings growth</h3><p class="year-label"></p></div></div><div class="chart-box"><canvas id="c-savings" aria-label="Savings growth chart"></canvas></div></div>
+      <div class="card"><div class="card-header"><div><h3><i data-lucide="pie-chart"></i>Expense category breakdown</h3><p class="month-label"></p></div></div><div id="c-category-box"></div></div>
+    </section>
+    <section class="grid grid-2 mb">
+      <div class="card"><div class="card-header"><div><h3><i data-lucide="scale"></i>Income vs expense comparison</h3><p class="year-label"></p></div></div><div class="chart-box"><canvas id="c-compare" aria-label="Income versus expense comparison chart"></canvas></div></div>
+      <div class="card"><div class="card-header"><div><h3><i data-lucide="calendar-days"></i>Daily spending</h3><p class="month-label"></p></div></div><div class="chart-box"><canvas id="c-daily" aria-label="Daily spending chart"></canvas></div></div>
+    </section>
+    <section class="card">
+      <div class="card-header"><div><h3><i data-lucide="activity"></i>Monthly financial trends</h3><p>Income, expenses, savings and net balance over the 12 months ending in the selected month</p></div></div>
+      <div class="chart-box tall"><canvas id="c-trends" aria-label="Monthly financial trends chart"></canvas></div>
+    </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Personal finance tracker: income, expenses, savings, budgets and reports.">
+  <meta name="theme-color" content="#0f2a5c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Transactions · My Money Manager</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme-init.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="js/transactions.js"></script>
+</head>
+<body data-page="transactions">
+  <div id="boot" class="boot-loader" role="status" aria-label="Loading"><span class="spinner"></span></div>
+  <noscript><p style="padding:2rem;text-align:center">This app needs JavaScript enabled.</p></noscript>
+  <main id="page" class="page" hidden>
+    <div class="page-header">
+      <div><h2>Transaction history</h2><p>Search, filter and manage every transaction.</p></div>
+      <div class="page-header-actions">
+        <button type="button" class="btn btn-ghost" id="export-csv"><i data-lucide="download"></i>Export CSV</button>
+        <button type="button" class="btn btn-primary" data-add-tx-page><i data-lucide="plus"></i>Add transaction</button>
+      </div>
+    </div>
+
+    <div class="card mb">
+      <form class="filters-grid" id="filters" role="search">
+        <div class="field field-search">
+          <label for="f-search">Search</label>
+          <div class="input-icon"><i data-lucide="search"></i><input id="f-search" class="input" type="search" placeholder="Category, note or amount" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <label for="f-type">Type</label>
+          <select id="f-type" class="select">
+            <option value="">All types</option><option value="income">Income</option><option value="expense">Expense</option><option value="saving">Saving</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-category">Category</label>
+          <select id="f-category" class="select"><option value="">All categories</option></select>
+        </div>
+        <div class="field">
+          <label for="f-from">From</label>
+          <input id="f-from" class="input" type="date">
+        </div>
+        <div class="field">
+          <label for="f-to">To</label>
+          <input id="f-to" class="input" type="date">
+        </div>
+        <div class="field">
+          <label for="f-sort">Sort</label>
+          <select id="f-sort" class="select">
+            <option value="newest">Newest first</option><option value="oldest">Oldest first</option>
+            <option value="amount-desc">Amount: high to low</option><option value="amount-asc">Amount: low to high</option>
+          </select>
+        </div>
+      </form>
+      <div class="filter-summary">
+        <div class="sums" id="f-summary"></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="f-clear"><i data-lucide="x"></i>Clear filters</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="tx-table"><div class="loading-block"><span class="spinner"></span><span>Loading transactions…</span></div></div>
+      <div class="pagination" id="pagination" hidden>
+        <div class="info" id="page-info"></div>
+        <div class="pages" id="pages"></div>
+        <label class="muted" style="display:flex;align-items:center;gap:.5rem">Per page
+          <select id="page-size" class="select" style="width:auto;min-height:36px;padding:.3rem 2rem .3rem .6rem;font-size:.86rem">
+            <option>10</option><option selected>25</option><option>50</option><option>100</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

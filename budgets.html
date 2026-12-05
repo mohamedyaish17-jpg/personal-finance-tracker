@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Personal finance tracker: income, expenses, savings, budgets and reports.">
+  <meta name="theme-color" content="#0f2a5c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Budgets · My Money Manager</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme-init.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="js/budgets.js"></script>
+</head>
+<body data-page="budgets">
+  <div id="boot" class="boot-loader" role="status" aria-label="Loading"><span class="spinner"></span></div>
+  <noscript><p style="padding:2rem;text-align:center">This app needs JavaScript enabled.</p></noscript>
+  <main id="page" class="page" hidden>
+    <div class="page-header">
+      <div><h2>Monthly budgets</h2><p>Set limits and get warned before you overspend.</p></div>
+      <div class="page-header-actions">
+        <div class="month-picker">
+          <button type="button" class="icon-btn" id="b-prev" aria-label="Previous month"><i data-lucide="chevron-left"></i></button>
+          <select class="select" id="b-month" aria-label="Month"></select>
+          <select class="select" id="b-year" aria-label="Year"></select>
+          <button type="button" class="icon-btn" id="b-next" aria-label="Next month"><i data-lucide="chevron-right"></i></button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="b-copy"><i data-lucide="copy"></i>Copy last month</button>
+        <button type="button" class="btn btn-primary" id="b-add"><i data-lucide="plus"></i>Set budget</button>
+      </div>
+    </div>
+    <div id="b-alerts"></div>
+    <section class="card mb" id="b-total"><div class="loading-block"><span class="spinner"></span></div></section>
+    <section class="grid grid-main">
+      <div class="card">
+        <div class="card-header"><div><h3><i data-lucide="layers"></i>Category budgets</h3><p>Spending against each category limit</p></div></div>
+        <div id="b-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div><h3><i data-lucide="circle-alert"></i>Unbudgeted spending</h3><p>Categories with spending but no limit</p></div></div>
+        <div id="b-unbudgeted"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

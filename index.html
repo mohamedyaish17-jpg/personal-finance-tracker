@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Personal finance tracker: income, expenses, savings, budgets and reports.">
+  <meta name="theme-color" content="#0f2a5c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Personal Finance Tracker · My Money Manager</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme-init.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/auth-redirect.js"></script>
+  <script type="module" src="js/landing.js"></script>
+</head>
+<body data-page="landing">
+  <noscript><p style="padding:2rem;text-align:center">This app needs JavaScript enabled.</p></noscript>
+  <header class="landing-nav">
+    <a href="index.html" class="brand"><span class="brand-mark"><i data-lucide="wallet"></i></span>My Money Manager</a>
+    <div class="actions">
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a href="login.html" class="btn btn-ghost" data-guest>Sign in</a>
+      <a href="register.html" class="btn btn-primary" data-guest>Get started</a>
+      <a href="dashboard.html" class="btn btn-primary" data-member hidden><i data-lucide="layout-dashboard"></i>Open dashboard</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow"><i data-lucide="sparkles"></i>Personal finance, simplified</span>
+        <h1>Know where every <span>rufiyaa</span> goes.</h1>
+        <p class="lead">Track income, expenses and savings in one beautiful dashboard. Set budgets, reach your savings goals and export monthly reports.</p>
+        <div class="hero-cta">
+          <a href="register.html" class="btn btn-primary btn-lg" data-guest><i data-lucide="user-plus"></i>Create free account</a>
+          <a href="login.html" class="btn btn-ghost btn-lg" data-guest>I already have an account</a>
+          <a href="dashboard.html" class="btn btn-primary btn-lg" data-member hidden><i data-lucide="layout-dashboard"></i>Go to my dashboard</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mock-card">
+          <div class="mock-balance"><small>Total balance</small><strong>Your money, live</strong></div>
+          <div class="mock-row">
+            <div><i data-lucide="arrow-down-left" style="color:var(--income)"></i><small>Income</small><strong>Tracked</strong></div>
+            <div><i data-lucide="arrow-up-right" style="color:var(--expense)"></i><small>Expenses</small><strong>Budgeted</strong></div>
+            <div><i data-lucide="piggy-bank" style="color:var(--saving)"></i><small>Savings</small><strong>Growing</strong></div>
+          </div>
+          <div class="mock-bars"><span style="height:45%"></span><span style="height:70%;animation-delay:.05s"></span><span style="height:55%;animation-delay:.1s"></span><span style="height:85%;animation-delay:.15s"></span><span style="height:62%;animation-delay:.2s"></span><span style="height:92%;animation-delay:.25s"></span><span style="height:75%;animation-delay:.3s"></span><span style="height:98%;animation-delay:.35s"></span></div>
+        </div>
+      </div>
+    </section>
+    <section class="features" aria-label="Features">
+      <div class="card feature"><div class="feature-icon"><i data-lucide="layout-dashboard"></i></div><h3>Live dashboard</h3><p>Balance, income, expenses and savings update the moment you add a transaction.</p></div>
+      <div class="card feature"><div class="feature-icon"><i data-lucide="bar-chart-3"></i></div><h3>Deep analytics</h3><p>Monthly trends, category breakdowns and daily spending charts for any month or year.</p></div>
+      <div class="card feature"><div class="feature-icon"><i data-lucide="file-text"></i></div><h3>Monthly reports</h3><p>Professional reports with your key numbers, exportable to PDF and CSV.</p></div>
+      <div class="card feature"><div class="feature-icon"><i data-lucide="piggy-bank"></i></div><h3>Savings goals</h3><p>Wedding fund, new phone, travel: set targets and watch the progress bars fill.</p></div>
+      <div class="card feature"><div class="feature-icon"><i data-lucide="target"></i></div><h3>Smart budgets</h3><p>Monthly and per-category limits with warnings at 80% and 100%.</p></div>
+      <div class="card feature"><div class="feature-icon"><i data-lucide="shield-check"></i></div><h3>Private &amp; secure</h3><p>Supabase Auth and Row Level Security: your data is visible only to you.</p></div>
+    </section>
+  </main>
+  <footer class="landing-foot">My Money Manager · Built with Supabase, Chart.js and Lucide</footer>
+</body>
+</html>

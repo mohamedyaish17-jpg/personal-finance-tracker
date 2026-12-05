@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Personal finance tracker: income, expenses, savings, budgets and reports.">
+  <meta name="theme-color" content="#0f2a5c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Settings · My Money Manager</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme-init.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="js/settings.js"></script>
+</head>
+<body data-page="settings">
+  <div id="boot" class="boot-loader" role="status" aria-label="Loading"><span class="spinner"></span></div>
+  <noscript><p style="padding:2rem;text-align:center">This app needs JavaScript enabled.</p></noscript>
+  <main id="page" class="page" hidden>
+    <div class="page-header">
+      <div><h2>Settings</h2><p>Manage your profile, preferences and security.</p></div>
+    </div>
+    <div class="settings-grid">
+      <section class="card settings-card">
+        <h2><i data-lucide="user"></i>Profile</h2>
+        <p>How your name appears in the app.</p>
+        <div class="profile-head">
+          <span class="avatar" id="s-avatar">?</span>
+          <div><strong id="s-name">—</strong><small id="s-email">—</small><div class="muted" style="font-size:.78rem" id="s-since"></div></div>
+        </div>
+        <form id="profile-form" class="stack-form" novalidate>
+          <div class="field">
+            <label for="display_name">Display name</label>
+            <input id="display_name" name="display_name" type="text" maxlength="80" autocomplete="name" required>
+          </div>
+          <div class="settings-actions"><button type="submit" class="btn btn-primary"><i data-lucide="save"></i>Save profile</button></div>
+        </form>
+        <hr style="border:0;border-top:1px solid var(--border);margin:1.25rem 0">
+        <form id="email-form" class="stack-form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            <div class="field-hint" style="text-align:left">Changing your email sends a confirmation link to the new address.</div>
+          </div>
+          <div class="settings-actions"><button type="submit" class="btn btn-ghost"><i data-lucide="mail"></i>Update email</button></div>
+        </form>
+      </section>
+
+      <section class="card settings-card">
+        <h2><i data-lucide="sliders-horizontal"></i>Preferences</h2>
+        <p>Currency changes how amounts are displayed. Amounts are not converted.</p>
+        <form id="prefs-form" class="stack-form" novalidate>
+          <div class="field">
+            <label for="currency">Currency</label>
+            <select id="currency" name="currency"></select>
+            <div class="field-hint" style="text-align:left">Preview: <strong id="currency-preview"></strong></div>
+          </div>
+          <div class="field">
+            <span class="label">Theme</span>
+            <div class="theme-options" role="radiogroup" aria-label="Theme">
+              <label class="theme-option"><input type="radio" name="theme" value="light"><span><i data-lucide="sun"></i>Light</span></label>
+              <label class="theme-option"><input type="radio" name="theme" value="dark"><span><i data-lucide="moon"></i>Dark</span></label>
+              <label class="theme-option"><input type="radio" name="theme" value="system"><span><i data-lucide="monitor"></i>System</span></label>
+            </div>
+          </div>
+          <div class="settings-actions"><button type="submit" class="btn btn-primary"><i data-lucide="save"></i>Save preferences</button></div>
+        </form>
+      </section>
+
+      <section class="card settings-card">
+        <h2><i data-lucide="lock"></i>Change password</h2>
+        <p>Confirm your current password, then choose a new one.</p>
+        <form id="password-form" class="stack-form" novalidate>
+          <div class="field">
+            <label for="current_password">Current password</label>
+            <div class="password-wrap"><input id="current_password" name="current_password" type="password" autocomplete="current-password" required>
+            <button type="button" data-toggle-password="current_password" aria-label="Show password"><i data-lucide="eye"></i></button></div>
+          </div>
+          <div class="field">
+            <label for="new_password">New password</label>
+            <div class="password-wrap"><input id="new_password" name="new_password" type="password" autocomplete="new-password" required>
+            <button type="button" data-toggle-password="new_password" aria-label="Show password"><i data-lucide="eye"></i></button></div>
+          </div>
+          <div class="field">
+            <label for="confirm_password">Confirm new password</label>
+            <div class="password-wrap"><input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required>
+            <button type="button" data-toggle-password="confirm_password" aria-label="Show password"><i data-lucide="eye"></i></button></div>
+          </div>
+          <div class="settings-actions"><button type="submit" class="btn btn-primary"><i data-lucide="key-round"></i>Update password</button></div>
+        </form>
+      </section>
+
+      <section class="card settings-card danger-zone">
+        <h2><i data-lucide="shield"></i>Account</h2>
+        <p>Download your data or sign out.</p>
+        <div class="stack-form">
+          <button type="button" class="btn btn-ghost btn-block" id="export-all"><i data-lucide="download"></i>Export all transactions (CSV)</button>
+          <button type="button" class="btn btn-ghost btn-block" id="logout-all"><i data-lucide="monitor-smartphone"></i>Log out of all devices</button>
+          <button type="button" class="btn btn-danger btn-block" id="logout"><i data-lucide="log-out"></i>Log out</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

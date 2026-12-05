@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Personal finance tracker: income, expenses, savings, budgets and reports.">
+  <meta name="theme-color" content="#0f2a5c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Reports · My Money Manager</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme-init.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js" defer></script>
+  <script type="module" src="js/reports.js"></script>
+</head>
+<body data-page="reports">
+  <div id="boot" class="boot-loader" role="status" aria-label="Loading"><span class="spinner"></span></div>
+  <noscript><p style="padding:2rem;text-align:center">This app needs JavaScript enabled.</p></noscript>
+  <main id="page" class="page" hidden>
+    <div class="page-header">
+      <div><h2>Monthly report</h2><p>A complete summary of any month, ready to export.</p></div>
+      <div class="page-header-actions">
+        <div class="month-picker">
+          <button type="button" class="icon-btn" id="r-prev" aria-label="Previous month"><i data-lucide="chevron-left"></i></button>
+          <select class="select" id="r-month" aria-label="Month"></select>
+          <select class="select" id="r-year" aria-label="Year"></select>
+          <button type="button" class="icon-btn" id="r-next" aria-label="Next month"><i data-lucide="chevron-right"></i></button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="r-csv"><i data-lucide="file-spreadsheet"></i>CSV</button>
+        <button type="button" class="btn btn-primary" id="r-pdf"><i data-lucide="file-down"></i>PDF</button>
+        <button type="button" class="icon-btn" id="r-print" aria-label="Print report" title="Print"><i data-lucide="printer"></i></button>
+      </div>
+    </div>
+    <article class="card report-doc" id="report"><div class="loading-block"><span class="spinner"></span><span>Building report…</span></div></article>
+  </main>
+</body>
+</html>

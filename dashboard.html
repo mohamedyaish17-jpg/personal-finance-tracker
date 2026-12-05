@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Personal finance tracker: income, expenses, savings, budgets and reports.">
+  <meta name="theme-color" content="#0f2a5c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Dashboard · My Money Manager</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme-init.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script type="module" src="js/dashboard.js"></script>
+</head>
+<body data-page="dashboard">
+  <div id="boot" class="boot-loader" role="status" aria-label="Loading"><span class="spinner"></span></div>
+  <noscript><p style="padding:2rem;text-align:center">This app needs JavaScript enabled.</p></noscript>
+  <main id="page" class="page" hidden>
+    <div class="page-header">
+      <div><h2 id="greeting">Welcome</h2><p id="today"></p></div>
+      <div class="page-header-actions">
+        <a href="reports.html" class="btn btn-ghost"><i data-lucide="file-text"></i>Monthly report</a>
+      </div>
+    </div>
+    <div id="dash-content">
+    <section class="grid grid-4 mb" aria-label="Totals">
+      <div class="card stat-card stat-balance" id="stat-balance">
+        <div class="stat-top"><span class="stat-label">Total Balance</span><span class="stat-icon"><i data-lucide="wallet"></i></span></div>
+        <div class="stat-value skeleton">0000000</div>
+        <div class="stat-sub"></div>
+      </div>
+      <div class="card stat-card stat-income" id="stat-income">
+        <div class="stat-top"><span class="stat-label">Total Income</span><span class="stat-icon"><i data-lucide="arrow-down-left"></i></span></div>
+        <div class="stat-value skeleton">0000000</div>
+        <div class="stat-sub"></div>
+      </div>
+      <div class="card stat-card stat-expense" id="stat-expense">
+        <div class="stat-top"><span class="stat-label">Total Expenses</span><span class="stat-icon"><i data-lucide="arrow-up-right"></i></span></div>
+        <div class="stat-value skeleton">0000000</div>
+        <div class="stat-sub"></div>
+      </div>
+      <div class="card stat-card stat-saving" id="stat-saving">
+        <div class="stat-top"><span class="stat-label">Total Savings</span><span class="stat-icon"><i data-lucide="piggy-bank"></i></span></div>
+        <div class="stat-value skeleton">0000000</div>
+        <div class="stat-sub"></div>
+      </div>
+    </section>
+
+    <section class="grid grid-main mb">
+      <div class="card">
+        <div class="card-header"><div><h3><i data-lucide="calendar-range"></i>Current month overview</h3><p id="overview-label"></p></div></div>
+        <div class="overview-grid" id="overview"><div class="overview-item skeleton" style="height:96px"></div><div class="overview-item skeleton"></div><div class="overview-item skeleton"></div><div class="overview-item skeleton"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3><i data-lucide="receipt"></i>Monthly spending summary</h3><a class="card-link" href="budgets.html">Budgets<i data-lucide="chevron-right"></i></a></div>
+        <div id="summary"><div class="loading-block"><span class="spinner"></span></div></div>
+      </div>
+    </section>
+
+    <section class="grid grid-main mb">
+      <div class="card">
+        <div class="card-header"><div><h3><i data-lucide="bar-chart-3"></i>Income vs expenses</h3><p>Last 6 months</p></div><a class="card-link" href="analytics.html">Analytics<i data-lucide="chevron-right"></i></a></div>
+        <div class="chart-box"><canvas id="chart-income-expense" aria-label="Income versus expenses chart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div><h3><i data-lucide="pie-chart"></i>Spending by category</h3><p>This month</p></div></div>
+        <div id="category-box"><div class="loading-block"><span class="spinner"></span></div></div>
+      </div>
+    </section>
+
+    <section class="grid grid-main">
+      <div class="card">
+        <div class="card-header"><h3><i data-lucide="history"></i>Recent transactions</h3><a class="card-link" href="transactions.html">View all<i data-lucide="chevron-right"></i></a></div>
+        <div id="recent"><div class="loading-block"><span class="spinner"></span></div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div><h3><i data-lucide="piggy-bank"></i>Savings progress</h3><p>Total saved over 12 months</p></div><a class="card-link" href="savings.html">Goals<i data-lucide="chevron-right"></i></a></div>
+        <div class="chart-box short"><canvas id="chart-savings" aria-label="Savings progress chart"></canvas></div>
+        <div id="goals-mini"></div>
+      </div>
+    </section>
+    </div>
+  </main>
+</body>
+</html>
