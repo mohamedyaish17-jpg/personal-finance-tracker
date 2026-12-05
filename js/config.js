@@ -11,8 +11,8 @@
  * NEVER put the service_role / secret key in this file or anywhere in
  * the frontend. It bypasses Row Level Security.
  */
-export const SUPABASE_URL = 'https://YOUR-PROJECT-REF.supabase.co';
-export const SUPABASE_ANON_KEY = 'YOUR-SUPABASE-ANON-OR-PUBLISHABLE-KEY';
+export const SUPABASE_URL = 'https://jsfyfjpfrknawzevcxaj.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_aN5EXAlmw5xAuHq6ZN9igg_1QzlIXLl';
 
 /** Name shown in the UI. */
 export const APP_NAME = 'My Money Manager';
